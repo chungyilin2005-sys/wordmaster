@@ -313,6 +313,41 @@
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
+<!-- NoUploadWeb：使用說明與常見問題（比照購物清單，寫在 HTML 裡，Google 也讀得到） -->
+<style>
+.nuw-help{max-width:720px;margin:40px auto 0;padding:24px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:15px;line-height:1.75;text-align:left}
+.nuw-help h2{font-size:18px;margin:0 0 8px}
+.nuw-help h3{font-size:15px;margin:16px 0 2px}
+.nuw-help ol{padding-left:1.4em;margin:0 0 28px}
+.nuw-help li{margin-bottom:6px}
+.nuw-help p{margin:0 0 6px;opacity:.85}
+.nuw-code{font-size:12.5px;line-height:1.5;background:rgba(128,128,128,.12);border-radius:8px;padding:10px 12px;margin:6px 0 8px;white-space:pre-wrap;word-break:break-word;text-align:left}
+</style>
+<section class="nuw-help" aria-label="使用說明與常見問題">
+  <h2>英文單字測驗怎麼用</h2>
+  <p>用你自己準備的單字題庫做選擇題測驗。</p>
+  <ol><li>準備一個題庫檔（.json），格式看下面「題庫檔要怎麼寫」。</li><li>按「選擇單字檔案」選這個檔，題目會隨機排順序。</li><li>點選答案後會顯示對錯和解析，並念出這一題。點題目裡的單字可以開啟劍橋字典查意思。</li><li>做完會看到正確率和錯誤清單。可以按「重做錯題」再練一次，或按「導出錯題 JSON」存下來，下次選這個檔就只練錯題。</li></ol>
+  <h2>常見問題</h2>
+  <h3>題庫檔要怎麼寫？</h3>
+  <p>每一題有四個欄位：word 是題目（用兩個星號 ** 夾住的字會標成紅色）、options 是選項、correctAnswer 是正確答案（要和其中一個選項一字不差）、explanation 是解析。範例：</p>
+  <pre class="nuw-code">[
+  {
+    "word": "She decided to **abandon** the plan.",
+    "options": ["放棄", "接受", "延後", "討論"],
+    "correctAnswer": "放棄",
+    "explanation": "abandon＝放棄、拋棄"
+  }
+]</pre>
+  <p>可以請 AI 照這個格式幫你出題，存成 .json 檔再選進來。</p>
+  <h3>題庫檔會上傳嗎？</h3>
+  <p>不會。檔案只在你的瀏覽器裡讀取。</p>
+  <h3>成績會保存嗎？</h3>
+  <p>不會。關掉頁面成績就沒了，想留下錯題，請先按「導出錯題 JSON」。</p>
+  <h3>沒有網路可以用嗎？</h3>
+  <p>要有網路才能打開這個網頁。</p>
+  <h3>要收費或註冊嗎？</h3>
+  <p>免費使用，也不用註冊帳號，用瀏覽器打開就能用。</p>
+</section>
 <!-- NoUploadWeb 共用頁尾：/shared/nuw.js 會在這裡畫出「你可能也會用」（讀不到時保留這行回首頁連結） -->
 <div id="nuw-footer"><p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費小工具：NoUploadWeb 首頁</a></p></div>
 <script src="/shared/nuw.js" defer></script>
